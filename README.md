@@ -44,7 +44,7 @@ Letting an AI change a production firewall is only safe if the details are right
 - Every change goes through a multi-layer guardrail pipeline.
 - CI runs 748 tests on Python 3.11–3.13, plus an end-to-end MCP protocol test.
 
-**Latest release: [v1.3.0](https://github.com/alokemajumder/pfsense-mcp-server/releases/tag/v1.3.0)** · [Changelog](https://github.com/alokemajumder/pfsense-mcp-server/blob/main/CHANGELOG.md)
+**Latest release: [v1.4.0](https://github.com/alokemajumder/pfsense-mcp-server/releases/tag/v1.4.0)** · [Changelog](https://github.com/alokemajumder/pfsense-mcp-server/blob/main/CHANGELOG.md)
 
 > [!TIP]
 > Jump to the [Quick Start](#quick-start). Setup takes about two minutes with `uvx`, and you don't need to clone anything. If this project is useful to you, a ⭐ helps others find it.

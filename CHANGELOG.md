@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-19
+
+Closes the `parent_id` gap (#79). Every nested-object update and delete tool now
+sends the `parent_id` the REST API requires. Also fixes the server filter on the
+OpenVPN connection and route searches.
+
 ### Upgrade notes
 
 - **Six nested-object tools now require `parent_id`:** `update_shaper_queue`,
@@ -380,7 +386,8 @@ Production-ready MCP server for pfSense firewall management with 327 tools, 9-la
 | pfSense CE 2.8.0 | v2.6.0+ | Supported |
 | pfSense Plus 24.11 | v2.6.0+ | Supported |
 
-[Unreleased]: https://github.com/alokemajumder/pfsense-mcp-server/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/alokemajumder/pfsense-mcp-server/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/alokemajumder/pfsense-mcp-server/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/alokemajumder/pfsense-mcp-server/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/alokemajumder/pfsense-mcp-server/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/alokemajumder/pfsense-mcp-server/compare/v1.1.0...v1.2.0
