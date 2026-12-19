@@ -19,8 +19,8 @@
 [![pfSense API v2.11.1](https://img.shields.io/badge/pfSense%20API-v2.11.1-orange.svg)](https://pfrest.org/)
 [![Python 3.11–3.13](https://img.shields.io/badge/python-3.11%20|%203.12%20|%203.13-3776AB.svg)](https://www.python.org/)
 [![Tests](https://img.shields.io/badge/tests-710%20passing-brightgreen.svg)](#testing)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/alokemajumder/pfsense-mcp-server/blob/main/LICENSE)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/alokemajumder/pfsense-mcp-server/blob/main/CONTRIBUTING.md)
 
 </div>
 
@@ -44,7 +44,7 @@ Letting an AI change a production firewall is only safe if the details are right
 - Every change goes through a multi-layer guardrail pipeline.
 - CI runs 661 tests on Python 3.11–3.13, plus an end-to-end MCP protocol test.
 
-**Latest release: [v1.2.1](https://github.com/alokemajumder/pfsense-mcp-server/releases/tag/v1.2.1)** · [Changelog](CHANGELOG.md)
+**Latest release: [v1.2.1](https://github.com/alokemajumder/pfsense-mcp-server/releases/tag/v1.2.1)** · [Changelog](https://github.com/alokemajumder/pfsense-mcp-server/blob/main/CHANGELOG.md)
 
 > [!TIP]
 > Jump to the [Quick Start](#quick-start). Setup takes about two minutes with `uvx`, and you don't need to clone anything. If this project is useful to you, a ⭐ helps others find it.
@@ -62,8 +62,8 @@ Letting an AI change a production firewall is only safe if the details are right
 [Testing](#testing) ·
 [MCP compliance](#mcp-specification-compliance) ·
 [Known limitations](#known-limitations) ·
-[Architecture](ARCHITECTURE.md) ·
-[Contributing](CONTRIBUTING.md)
+[Architecture](https://github.com/alokemajumder/pfsense-mcp-server/blob/main/ARCHITECTURE.md) ·
+[Contributing](https://github.com/alokemajumder/pfsense-mcp-server/blob/main/CONTRIBUTING.md)
 
 ## Why This Exists
 
@@ -236,7 +236,7 @@ You can also:
 - Set `MCP_READ_ONLY=true` to expose only the 131 read-only tools (search, get, diagnose).
 - Set `MCP_ALLOWED_TOOLS=create_firewall_rule_advanced,delete_firewall_rule` to permit only the listed write tools. Read tools stay available.
 
-See [SECURITY.md](SECURITY.md) for the vulnerability-disclosure policy and deployment-hardening guidance.
+See [SECURITY.md](https://github.com/alokemajumder/pfsense-mcp-server/blob/main/SECURITY.md) for the vulnerability-disclosure policy and deployment-hardening guidance.
 
 ## Supported pfSense Versions
 
@@ -467,9 +467,9 @@ scripts/
 tests/                 661 tests (incl. tests/contract/ wire-contract suite)
 ```
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for the request lifecycle, guardrail
-model, and wire-contract layer; [SECURITY.md](SECURITY.md) for disclosure and
-hardening; and [RELEASE_AUDIT.md](RELEASE_AUDIT.md) for the audit and roadmap.
+See [ARCHITECTURE.md](https://github.com/alokemajumder/pfsense-mcp-server/blob/main/ARCHITECTURE.md) for the request lifecycle, guardrail
+model, and wire-contract layer; [SECURITY.md](https://github.com/alokemajumder/pfsense-mcp-server/blob/main/SECURITY.md) for disclosure and
+hardening; and [RELEASE_AUDIT.md](https://github.com/alokemajumder/pfsense-mcp-server/blob/main/RELEASE_AUDIT.md) for the audit and roadmap.
 
 ## Known Limitations
 
@@ -482,7 +482,7 @@ These are tracked for the next release:
 
 ## Contributing
 
-We need real-world testing across diverse pfSense environments. See [CONTRIBUTING](CONTRIBUTING.md) or:
+We need real-world testing across diverse pfSense environments. See [CONTRIBUTING](https://github.com/alokemajumder/pfsense-mcp-server/blob/main/CONTRIBUTING.md) or:
 
 1. Fork and create a feature branch
 2. Run `python3 -m pytest tests/ -v`
@@ -492,7 +492,7 @@ We need real-world testing across diverse pfSense environments. See [CONTRIBUTIN
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/alokemajumder/pfsense-mcp-server/blob/main/LICENSE)
 
 ## Acknowledgments
 
