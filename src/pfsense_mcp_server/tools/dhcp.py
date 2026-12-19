@@ -335,7 +335,11 @@ async def update_dhcp_static_mapping(
         ip_address: New IP address
         hostname: New hostname
         description: New description
-        interface: New interface/DHCP pool
+        interface: The interface whose DHCP server holds this mapping (sent as
+            `parent_id`). It identifies the existing mapping and does not move
+            it to another interface: IDs are per-interface, so pass it whenever
+            the same ID exists on more than one interface. Omit it to look the
+            interface up from the ID.
         default_lease_time: New per-host default lease time in seconds
         max_lease_time: New per-host maximum lease time in seconds
         apply_immediately: Whether to apply changes immediately
