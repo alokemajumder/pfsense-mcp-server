@@ -38,6 +38,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   spec v3.6.0, which factors constant columns into the header, so GCF output is
   smaller but differs byte-for-byte from 2.7.1. Upstream relicensed from MIT to
   Apache-2.0.
+- **PyPI page:**
+  - License metadata is the SPDX expression `MIT` (PEP 639, `license-files`), so the sidebar shows "MIT" instead of the full license text. The `License ::` classifier is dropped as superseded, and the build now requires setuptools ≥ 77.
+  - README links to repo files are absolute, so they work on PyPI.
+  - A `Documentation` project URL is added.
 - Known limitations now link one issue per remaining `parent_id` gap: traffic-shaper
   queues (#119), IPsec encryption entries (#120), `disconnect_openvpn_client` (#121).
 

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68.0"]
+requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -9,13 +9,14 @@ description = "MCP server for pfSense firewall management via the REST API v2"
 requires-python = ">=3.11"
 
 readme = "README.md"
-license = { file = "LICENSE" }
+# SPDX license expression (PEP 639); the sidebar shows "MIT", not the full text.
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Aloke Majumder", email = "hello@alokemajumder.com" }]
 keywords = ["mcp", "pfsense", "firewall", "vpn", "network", "model-context-protocol"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: System Administrators",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
@@ -39,6 +40,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://pfsensemcp.alokemajumder.com"
+Documentation = "https://github.com/alokemajumder/pfsense-mcp-server#readme"
 Repository = "https://github.com/alokemajumder/pfsense-mcp-server"
 Issues = "https://github.com/alokemajumder/pfsense-mcp-server/issues"
 Changelog = "https://github.com/alokemajumder/pfsense-mcp-server/blob/main/CHANGELOG.md"
