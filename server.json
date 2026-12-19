@@ -27,7 +27,8 @@
         {"name": "VERIFY_SSL", "description": "Verify pfSense's TLS certificate", "default": "true", "choices": ["true", "false"]},
         {"name": "PFSENSE_CA_FILE", "description": "PEM bundle of the CA that signed pfSense's certificate (keeps VERIFY_SSL=true working with a private CA)"},
         {"name": "PFSENSE_VERSION", "description": "pfSense release, informational", "default": "CE_2_9_2"},
-        {"name": "MCP_READ_ONLY", "description": "Expose only the 131 read-only tools", "default": "false", "choices": ["true", "false"]}
+        {"name": "MCP_READ_ONLY", "description": "Expose only the 131 read-only tools", "default": "false", "choices": ["true", "false"]},
+        {"name": "MCP_MAX_LOG_LINES", "description": "Max log lines per REST API log request (1-10000). The API loads the whole log file into memory, so raise it only for small logs", "default": "50"}
       ]
     }
   ]

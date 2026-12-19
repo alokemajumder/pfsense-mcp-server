@@ -7,13 +7,46 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Upgrade notes
+
+- **`update_schedule_time_range` and `delete_schedule_time_range` now require
+  `parent_id`** (the schedule's ID, from `search_firewall_schedules`). Without
+  it the REST API rejected every call, so no working caller breaks, but the
+  argument is now required.
+
 ### Added
 
 - **`MCP_MAX_LOG_LINES`** sets the per-request cap of the REST API log tools
   (`get_firewall_log`, `search_logs_by_ip`, `analyze_blocked_traffic` and the
   client log helpers). Default stays 50; accepted range 1-10000, and an invalid
   value stops the server at startup. The cap was hard-coded in seven places;
-  they now all go through `safe_log_lines()`.
+  they now all go through `safe_log_lines()`. Also listed in `server.json` for
+  MCP Registry clients. (#108 by @jpbaril)
+
+### Fixed
+
+- **Schedule time-range update and delete always failed** (#115, #117 by
+  @Mohith-Kumar28). The REST API requires `parent_id` on both; the update sent it
+  only when a caller happened to pass one, and the delete never sent it.
+- **`update_dhcp_static_mapping` documented `interface` as a move target.** It
+  identifies the interface that holds the existing mapping (sent as
+  `parent_id`); the docstring now says so.
+
+### Changed
+
+- **gcf-python 2.8.0** for the optional `[gcf]` extra (#112). It implements GCF
+  spec v3.6.0, which factors constant columns into the header, so GCF output is
+  smaller but differs byte-for-byte from 2.7.1. Upstream relicensed from MIT to
+  Apache-2.0.
+- Known limitations now link one issue per remaining `parent_id` gap: traffic-shaper
+  queues (#119), IPsec encryption entries (#120), `disconnect_openvpn_client` (#121).
+
+### Tests
+
+- DHCP custom-option tests for the no-op update path and the create payload
+  contract (#116, #118 by @musaaak).
+- CI installs the `[gcf]` extra, so the GCF response tests run instead of
+  skipping. Before this, a gcf-python bump such as #112 was never exercised.
 
 ## [1.2.1] - 2026-12-19
 

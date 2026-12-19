@@ -38,6 +38,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           pip install "pytest>=8.0" "pytest-asyncio>=0.23" "pytest-cov>=5.0" "ruff>=0.4"
+          # Install the optional [gcf] extra so the GCF tests run instead of
+          # skipping; otherwise a gcf-python bump would never be exercised.
+          pip install ".[gcf]"
 
       - name: Run tests with coverage
         # Coverage floor ratchets: raise it as suites are added, never lower it.
