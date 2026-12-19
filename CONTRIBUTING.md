@@ -23,7 +23,7 @@ pip install -e ".[dev]"        # installs runtime + pytest, ruff
 Run the full suite and the linter — CI runs both and must pass:
 
 ```bash
-pytest -v                      # 661 tests
+pytest -v                      # 729 tests
 pytest --cov=pfsense_mcp_server               # with coverage (CI gate: >=40%)
 ruff check src/ tests/         # lint (must be clean)
 ```

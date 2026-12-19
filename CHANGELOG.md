@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-19
+
+Makes the log line cap configurable, fixes the schedule time-range tools, and
+cleans up the PyPI page. Six nested-object tools still don't send `parent_id`;
+they're tracked in #119, #120 and #121 and listed under Known Limitations in
+the README.
+
 ### Upgrade notes
 
 - **`update_schedule_time_range` and `delete_schedule_time_range` now require
@@ -49,6 +56,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - DHCP custom-option tests for the no-op update path and the create payload
   contract (#116, #118 by @musaaak).
+- Test counts in the README and CONTRIBUTING now match the suite: 729 (#114).
 - CI installs the `[gcf]` extra, so the GCF response tests run instead of
   skipping. Before this, a gcf-python bump such as #112 was never exercised.
 
@@ -350,7 +358,8 @@ Production-ready MCP server for pfSense firewall management with 327 tools, 9-la
 | pfSense CE 2.8.0 | v2.6.0+ | Supported |
 | pfSense Plus 24.11 | v2.6.0+ | Supported |
 
-[Unreleased]: https://github.com/alokemajumder/pfsense-mcp-server/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/alokemajumder/pfsense-mcp-server/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/alokemajumder/pfsense-mcp-server/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/alokemajumder/pfsense-mcp-server/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/alokemajumder/pfsense-mcp-server/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/alokemajumder/pfsense-mcp-server/compare/v1.0.0...v1.1.0
