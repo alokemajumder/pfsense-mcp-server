@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Upgrade notes
+
+- **Six nested-object tools now require `parent_id`:** `update_shaper_queue`,
+  `delete_shaper_queue`, `update_ipsec_phase2_encryption`,
+  `delete_ipsec_phase2_encryption`, `delete_ipsec_phase1_encryption` and
+  `disconnect_openvpn_client`. The REST API rejected every call without it, so
+  no working caller breaks. Each tool's docstring says where to find the ID.
+
+### Fixed
+
+- **The last nested-object update/delete tools always failed** (#79). They now
+  send the `parent_id` that pkg-RESTAPI v2.11.1 requires: in the PATCH body for
+  updates and with the DELETE for deletes.
+  - Traffic-shaper queue update and delete (#119)
+  - IPsec Phase 2 encryption update and delete, and Phase 1 encryption delete (#120)
+  - `disconnect_openvpn_client` (#121)
+- **`search_openvpn_server_connections` and `search_openvpn_server_routes`
+  ignored servers when filtering.** `server_id` was sent as a `server_id` filter,
+  a field these entries don't have, so a filtered search matched nothing. It now
+  filters on the entries' `parent_id`. The argument name is unchanged; it is the
+  server's position in `get_openvpn_server_status`, not its `vpnid`.
+
 ## [1.3.0] - 2026-12-19
 
 Makes the log line cap configurable, fixes the schedule time-range tools, and

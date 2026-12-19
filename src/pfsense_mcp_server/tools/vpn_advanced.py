@@ -124,6 +124,7 @@ async def create_ipsec_phase2_encryption(
 @rate_limited
 async def update_ipsec_phase2_encryption(
     encryption_id: int,
+    parent_id: int,
     encryption_algorithm_name: Optional[str] = None,
     encryption_algorithm_keylen: Optional[int] = None,
     hash_algorithm: Optional[str] = None,
@@ -135,6 +136,9 @@ async def update_ipsec_phase2_encryption(
 
     Args:
         encryption_id: Encryption entry ID (from search_ipsec_phase2_encryptions)
+        parent_id: ID of the Phase 2 entry this encryption belongs to (its
+            `parent_id` in search_ipsec_phase2_encryptions). Required: the REST
+            API rejects an encryption update without it.
         encryption_algorithm_name: Encryption algorithm name
         encryption_algorithm_keylen: Key length for the encryption algorithm
         hash_algorithm: Hash algorithm
@@ -155,6 +159,7 @@ async def update_ipsec_phase2_encryption(
         if not updates:
             return {"success": False, "error": "No fields to update - provide at least one field"}
 
+        updates["parent_id"] = parent_id
         control = ControlParameters(apply=apply_immediately)
         result = await client.crud_update(
             "/vpn/ipsec/phase2/encryption", encryption_id, updates, control
@@ -164,7 +169,7 @@ async def update_ipsec_phase2_encryption(
             "success": True,
             "message": f"IPsec Phase 2 encryption {encryption_id} updated",
             "encryption_id": encryption_id,
-            "fields_updated": list(updates.keys()),
+            "fields_updated": [k for k in updates if k != "parent_id"],
             "applied": apply_immediately,
             "result": result.get("data", result),
             "links": client.extract_links(result),
@@ -179,6 +184,7 @@ async def update_ipsec_phase2_encryption(
 @guarded
 async def delete_ipsec_phase2_encryption(
     encryption_id: int,
+    parent_id: int,
     apply_immediately: bool = True,
     confirm: bool = False,
     dry_run: bool = False,
@@ -187,6 +193,9 @@ async def delete_ipsec_phase2_encryption(
 
     Args:
         encryption_id: Encryption entry ID (from search_ipsec_phase2_encryptions)
+        parent_id: ID of the Phase 2 entry this encryption belongs to (its
+            `parent_id` in search_ipsec_phase2_encryptions). Required: the REST
+            API rejects an encryption delete without it.
         apply_immediately: Whether to apply changes immediately
         confirm: Must be set to True to execute. Safety gate for destructive operations.
         dry_run: If True, preview the operation without executing.
@@ -195,7 +204,8 @@ async def delete_ipsec_phase2_encryption(
     try:
         control = ControlParameters(apply=apply_immediately)
         result = await client.crud_delete(
-            "/vpn/ipsec/phase2/encryption", encryption_id, control
+            "/vpn/ipsec/phase2/encryption", encryption_id, control,
+            extra_data={"parent_id": parent_id},
         )
 
         return {
@@ -410,7 +420,9 @@ async def search_openvpn_server_connections(
     """Search active OpenVPN server connections
 
     Args:
-        server_id: Filter by OpenVPN server ID
+        server_id: Filter by OpenVPN server status entry: the server's position
+            in get_openvpn_server_status (not its vpnid). Sent as the entries'
+            `parent_id`.
         page: Page number for pagination
         page_size: Number of results per page
         sort_by: Field to sort by (common_name, real_address, virtual_address, etc.)
@@ -419,7 +431,9 @@ async def search_openvpn_server_connections(
     try:
         filters = []
         if server_id is not None:
-            filters.append(QueryFilter("server_id", server_id))
+            # Connection and route entries are nested under a server status
+            # entry: they carry parent_id; there is no server_id field.
+            filters.append(QueryFilter("parent_id", server_id))
 
         pagination, page, page_size = create_pagination(page, page_size)
         sort = create_default_sort(sort_by)
@@ -452,6 +466,7 @@ async def search_openvpn_server_connections(
 @guarded
 async def disconnect_openvpn_client(
     connection_id: int,
+    parent_id: int,
     confirm: bool = False,
     dry_run: bool = False,
 ) -> Dict:
@@ -459,19 +474,25 @@ async def disconnect_openvpn_client(
 
     Args:
         connection_id: Connection ID (from search_openvpn_server_connections)
+        parent_id: ID of the OpenVPN server status entry the connection belongs
+            to: the connection's `parent_id` in search_openvpn_server_connections,
+            or the server's position in get_openvpn_server_status (not its
+            vpnid). Required: the REST API rejects a disconnect without it.
         confirm: Must be set to True to execute. Safety gate for destructive operations.
         dry_run: If True, preview the operation without executing.
     """
     client = get_api_client()
     try:
         result = await client.crud_delete(
-            "/status/openvpn/server/connection", connection_id
+            "/status/openvpn/server/connection", connection_id,
+            extra_data={"parent_id": parent_id},
         )
 
         return {
             "success": True,
             "message": f"OpenVPN client connection {connection_id} disconnected",
             "connection_id": connection_id,
+            "parent_id": parent_id,
             "result": result.get("data", result),
             "links": client.extract_links(result),
             "note": "Object IDs have shifted after deletion. Re-query connections before performing further operations by ID.",
@@ -492,7 +513,9 @@ async def search_openvpn_server_routes(
     """Search OpenVPN server routing table entries
 
     Args:
-        server_id: Filter by OpenVPN server ID
+        server_id: Filter by OpenVPN server status entry: the server's position
+            in get_openvpn_server_status (not its vpnid). Sent as the entries'
+            `parent_id`.
         page: Page number for pagination
         page_size: Number of results per page
         sort_by: Field to sort by (common_name, virtual_address, real_address, etc.)
@@ -501,7 +524,9 @@ async def search_openvpn_server_routes(
     try:
         filters = []
         if server_id is not None:
-            filters.append(QueryFilter("server_id", server_id))
+            # Connection and route entries are nested under a server status
+            # entry: they carry parent_id; there is no server_id field.
+            filters.append(QueryFilter("parent_id", server_id))
 
         pagination, page, page_size = create_pagination(page, page_size)
         sort = create_default_sort(sort_by)
