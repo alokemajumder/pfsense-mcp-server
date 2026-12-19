@@ -701,6 +701,7 @@ async def create_ipsec_phase1_encryption(
 @guarded
 async def delete_ipsec_phase1_encryption(
     encryption_id: int,
+    parent_id: int,
     apply_immediately: bool = True,
     confirm: bool = False,
     dry_run: bool = False,
@@ -709,6 +710,9 @@ async def delete_ipsec_phase1_encryption(
 
     Args:
         encryption_id: Encryption entry ID (from search_ipsec_phase1_encryptions)
+        parent_id: ID of the Phase 1 entry this encryption belongs to (its
+            `parent_id` in search_ipsec_phase1_encryptions). Required: the REST
+            API rejects an encryption delete without it.
         apply_immediately: Whether to apply changes immediately
         confirm: Must be set to True to execute. Safety gate for destructive operations.
         dry_run: If True, preview the operation without executing.
@@ -716,7 +720,10 @@ async def delete_ipsec_phase1_encryption(
     client = get_api_client()
     try:
         control = ControlParameters(apply=apply_immediately)
-        result = await client.crud_delete("/vpn/ipsec/phase1/encryption", encryption_id, control)
+        result = await client.crud_delete(
+            "/vpn/ipsec/phase1/encryption", encryption_id, control,
+            extra_data={"parent_id": parent_id},
+        )
 
         return {
             "success": True,

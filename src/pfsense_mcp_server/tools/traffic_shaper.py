@@ -354,6 +354,7 @@ async def create_shaper_queue(
 @rate_limited
 async def update_shaper_queue(
     queue_id: int,
+    parent_id: int,
     name: Optional[str] = None,
     priority: Optional[int] = None,
     qlimit: Optional[int] = None,
@@ -367,6 +368,9 @@ async def update_shaper_queue(
 
     Args:
         queue_id: Shaper queue ID (from search_shaper_queues)
+        parent_id: ID of the traffic shaper the queue belongs to (the queue's
+            `parent_id` in search_shaper_queues). Required: the REST API rejects
+            a queue update without it.
         name: Queue name
         priority: Queue priority (0-15)
         qlimit: Queue limit (packet count)
@@ -399,6 +403,7 @@ async def update_shaper_queue(
         if not updates:
             return {"success": False, "error": "No fields to update - provide at least one field"}
 
+        updates["parent_id"] = parent_id
         control = ControlParameters(apply=apply_immediately)
         result = await client.crud_update("/firewall/traffic_shaper/queue", queue_id, updates, control)
 
@@ -406,7 +411,7 @@ async def update_shaper_queue(
             "success": True,
             "message": f"Shaper queue {queue_id} updated",
             "queue_id": queue_id,
-            "fields_updated": list(updates.keys()),
+            "fields_updated": [k for k in updates if k != "parent_id"],
             "applied": apply_immediately,
             "result": result.get("data", result),
             "links": client.extract_links(result),
@@ -421,6 +426,7 @@ async def update_shaper_queue(
 @guarded
 async def delete_shaper_queue(
     queue_id: int,
+    parent_id: int,
     apply_immediately: bool = True,
     confirm: bool = False,
     dry_run: bool = False,
@@ -429,6 +435,9 @@ async def delete_shaper_queue(
 
     Args:
         queue_id: Shaper queue ID (from search_shaper_queues)
+        parent_id: ID of the traffic shaper the queue belongs to (the queue's
+            `parent_id` in search_shaper_queues). Required: the REST API rejects
+            a queue delete without it.
         apply_immediately: Whether to apply changes immediately
         confirm: Must be set to True to execute. Safety gate for destructive operations.
         dry_run: If True, preview the operation without executing.
@@ -436,7 +445,10 @@ async def delete_shaper_queue(
     client = get_api_client()
     try:
         control = ControlParameters(apply=apply_immediately)
-        result = await client.crud_delete("/firewall/traffic_shaper/queue", queue_id, control)
+        result = await client.crud_delete(
+            "/firewall/traffic_shaper/queue", queue_id, control,
+            extra_data={"parent_id": parent_id},
+        )
 
         return {
             "success": True,

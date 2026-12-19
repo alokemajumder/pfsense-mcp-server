@@ -33,7 +33,8 @@ class TestPhase2Encryption:
     async def test_update_uses_name_and_keylen(self, mock_client, mock_make_request):
         mock_make_request.return_value = {"data": {}}
         await update_ipsec_phase2_encryption(
-            encryption_id=3, encryption_algorithm_name="aes256gcm", encryption_algorithm_keylen=256,
+            encryption_id=3, parent_id=1,
+            encryption_algorithm_name="aes256gcm", encryption_algorithm_keylen=256,
         )
         assert_payload_valid(mock_make_request)
         _, _, data = capture_call(mock_make_request)

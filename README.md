@@ -18,7 +18,7 @@
 [![MCP 2025-11-25](https://img.shields.io/badge/MCP-2025--11--25-6E56CF.svg)](https://modelcontextprotocol.io)
 [![pfSense API v2.11.1](https://img.shields.io/badge/pfSense%20API-v2.11.1-orange.svg)](https://pfrest.org/)
 [![Python 3.11–3.13](https://img.shields.io/badge/python-3.11%20|%203.12%20|%203.13-3776AB.svg)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/tests-729%20passing-brightgreen.svg)](#testing)
+[![Tests](https://img.shields.io/badge/tests-748%20passing-brightgreen.svg)](#testing)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/alokemajumder/pfsense-mcp-server/blob/main/LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/alokemajumder/pfsense-mcp-server/blob/main/CONTRIBUTING.md)
 
@@ -42,7 +42,7 @@ Claude:  ✓ created peer on tun_wg0  →  here's the client config to import
 Letting an AI change a production firewall is only safe if the details are right, and that's where the work went:
 - A contract-test layer checks every tool's request format against the pfSense REST API schema.
 - Every change goes through a multi-layer guardrail pipeline.
-- CI runs 729 tests on Python 3.11–3.13, plus an end-to-end MCP protocol test.
+- CI runs 748 tests on Python 3.11–3.13, plus an end-to-end MCP protocol test.
 
 **Latest release: [v1.3.0](https://github.com/alokemajumder/pfsense-mcp-server/releases/tag/v1.3.0)** · [Changelog](https://github.com/alokemajumder/pfsense-mcp-server/blob/main/CHANGELOG.md)
 
@@ -409,7 +409,7 @@ Token savings on representative 30-record results (o200k tokens, lossless; repro
 ## Testing
 
 ```bash
-python3 -m pytest tests/ -v          # 729 tests
+python3 -m pytest tests/ -v          # 748 tests
 python3 -m pytest tests/ --cov=pfsense_mcp_server   # with coverage (~50%)
 ```
 
@@ -464,7 +464,7 @@ scripts/
   generate_contract.py Regenerate the wire contract from an OpenAPI spec
   generate_token.py    Generate a secure MCP_API_KEY bearer token
   inspector_smoke.sh   End-to-end MCP protocol smoke test (MCP Inspector CLI)
-tests/                 729 tests (incl. tests/contract/ wire-contract suite)
+tests/                 748 tests (incl. tests/contract/ wire-contract suite)
 ```
 
 See [ARCHITECTURE.md](https://github.com/alokemajumder/pfsense-mcp-server/blob/main/ARCHITECTURE.md) for the request lifecycle, guardrail
@@ -475,7 +475,6 @@ hardening; and [RELEASE_AUDIT.md](https://github.com/alokemajumder/pfsense-mcp-s
 
 These are tracked for the next release:
 
-- Six update/delete tools for nested objects still don't send the `parent_id` the REST API requires, so those calls fail ([#79](https://github.com/alokemajumder/pfsense-mcp-server/issues/79)). Remaining objects are traffic-shaper queues ([#119](https://github.com/alokemajumder/pfsense-mcp-server/issues/119)), IPsec encryption entries ([#120](https://github.com/alokemajumder/pfsense-mcp-server/issues/120)) and the OpenVPN client disconnect ([#121](https://github.com/alokemajumder/pfsense-mcp-server/issues/121)).
 - `create_ipsec_phase1` and `create_ipsec_phase2` don't yet send the nested encryption settings the API requires. Fixing them needs validation against a live pfSense.
 - The REST API has no config-restore endpoint, so rolling back a change is a manual step in the webGUI. Use the revision ID that guarded tools return.
 - Each server process manages a single pfSense instance.
