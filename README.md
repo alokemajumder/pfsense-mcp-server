@@ -21,6 +21,8 @@
 [![Tests](https://img.shields.io/badge/tests-748%20passing-brightgreen.svg)](#testing)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/alokemajumder/pfsense-mcp-server/blob/main/LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/alokemajumder/pfsense-mcp-server/blob/main/CONTRIBUTING.md)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-alokemajumder-pfsense-mcp-server-ad07780e/badge.svg)](https://www.tensorblock.co/mcp/servers/github-alokemajumder-pfsense-mcp-server-ad07780e)
+
 
 </div>
 
